@@ -1,0 +1,181 @@
+/* globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smooth scroll and Lenis styles */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+ 
+
+
+html {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+ 
+/* Remove default button focus outline */
+button:focus {
+  outline: none;
+}
+
+/* Image optimization */
+img {
+  content-visibility: auto;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0B0D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+
+ 
+button {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+ 
+
+img, canvas, video {
+  max-width: 100%;
+  height: auto;
+}
+ 
+
+
+
+@layer utilities {
+  .animate-blob {
+    animation: blob 7s infinite;
+  }
+  .animate-pulse-slow {
+    animation: pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  .animate-marquee {
+    animation: marquee 25s linear infinite;
+  }
+}
+
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+
+
+ @layer utilities {
+  .animate-marquee {
+    animation: marquee 40s linear infinite;
+  }
+  .animate-marquee-reverse {
+    animation: marquee-reverse 40s linear infinite;
+  }
+  
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+  @keyframes marquee-reverse {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(0); }
+  }
+}
+
+
+/* Mobile-specific optimizations */
+@media (max-width: 768px) {
+  .mobile-optimized {
+    transform: none !important; /* Disable heavy transforms */
+    backdrop-filter: none !important; /* Disable blur on mobile */
+    filter: none !important; /* Reduce filter usage */
+  }
+  
+  /* Reduce animations */
+  .reduce-motion {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Tablet-specific optimizations */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .tablet-optimized {
+    /* Balanced effects for tablets */
+    backdrop-filter: blur(10px);
+    transform: translateZ(0); /* GPU acceleration */
+  }
+}
+
+/* Prevent layout shifts */
+img, video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: attr(width) / attr(height);
+}
+
+/* Smooth animations */
+@supports (animation-timeline: scroll()) {
+  .scroll-animation {
+    animation-timeline: scroll();
+  }
+}
+
+/* Optimize paint */
+.optimized-paint {
+  contain: paint;
+  content-visibility: auto;
+}
+
+
+
+/* Prevent layout shifts */
+.price-card {
+  aspect-ratio: 3/4;
+  contain: layout style paint;
+}
+
+/* Optimize animations */
+@keyframes smooth-appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-smooth {
+  animation: smooth-appear 0.3s ease-out;
+}

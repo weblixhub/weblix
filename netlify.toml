@@ -1,0 +1,16 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+# --- ⭐ ADD THIS NEW BLOCK ---
+[dev]
+  command = "npm run dev"  # Explicitly tell Netlify to run your dev script
+  targetPort = 5173        # The port your Vite app runs on
+  framework = "vite"      # A hint for Netlify about your framework
+# --- END OF NEW BLOCK ---
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
